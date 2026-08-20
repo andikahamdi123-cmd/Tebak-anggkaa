@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tebak Angka</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #111827, #1e3a8a);
+            color: white;
+        }
+
+        .game {
+            width: 90%;
+            max-width: 430px;
+            padding: 30px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #cbd5e1;
+            margin-bottom: 25px;
+        }
+
+        .round {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.12);
+            margin-bottom: 25px;
+        }
+
+        .number {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #e2e8f0;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            outline: none;
+            border-radius: 12px;
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 12px;
+            background: #f8fafc;
+            color: #111827;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            background: #3b82f6;
+            color: white;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        #hasil {
+            min-height: 50px;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.2);
+            line-height: 1.5;
+        }
+
+        .restart {
+            margin-top: 12px;
+            background: #10b981;
+            display: none;
+        }
+
+        .restart:hover {
+            background: #059669;
+        }
+
+        .success {
+            color: #86efac;
+        }
+
+        .warning {
+            color: #fde68a;
+        }
+
+        .danger {
+            color: #fca5a5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="game">
+
+        <h1>🎯 TEBAK ANGKA</h1>
+
+        <p class="subtitle">
+            Tebak pikiran urang angka 1 ampe 100. mun salah goceng ka urg
+        </p>
+
+        <div class="round">
+            Ronde: <strong id="ronde">0</strong> / 10
+        </div>
+
+        <p class="number">
+            🔢 Asupken tebakan maneh
+        </p>
+
+        <input
+            type="number"
+            id="tebakan"
+            min="1"
+            max="100"
+            placeholder="1 - 100"
+        >
+
+        <button onclick="cekTebakan()">
+            Tebak!
+        </button>
+
+        <div id="hasil">
+            Sok asupken tebakan maneh
+        </div>
+
+        <button
+            class="restart"
+            id="restart"
+            onclick="mulaiGame()"
+        >
+            🔄 sakali dei?
+        </button>
+
+    </div>
+
+    <script>
+
+        let angkaRahasia;
+        let ronde;
+        const maxRonde = 10;
+
+        // Memulai game
+        function mulaiGame() {
+
+            angkaRahasia = Math.floor(Math.random() * 100) + 1;
+            ronde = 0;
+
+            document.getElementById("ronde").textContent = ronde;
+            document.getElementById("hasil").innerHTML =
+                "Asupken angka meh mulai permaenan.";
+
+            document.getElementById("hasil").className = "";
+
+            document.getElementById("tebakan").value = "";
+            document.getElementById("tebakan").disabled = false;
+
+            document.querySelector("button").disabled = false;
+
+            document.getElementById("restart").style.display = "none";
+
+            console.log("Angka rahasia:", angkaRahasia);
+        }
+
+
+        // Mengecek tebakan pemain
+        function cekTebakan() {
+
+            const input = document.getElementById("tebakan");
+            const hasil = document.getElementById("hasil");
+
+            const tebakan = Number(input.value);
+
+            // Validasi input
+            if (!tebakan || tebakan < 1 || tebakan > 100) {
+
+                hasil.innerHTML =
+                    "⚠️ Asupken angka antara 1 sampai 100.";
+
+                hasil.className = "warning";
+
+                return;
+            }
+
+            ronde++;
+
+            document.getElementById("ronde").textContent = ronde;
+
+
+            // Tebakan terlalu rendah
+            if (tebakan < angkaRahasia) {
+
+                hasil.innerHTML =
+                    "📉 Etik teing atuh";
+
+                hasil.className = "warning";
+            }
+
+
+            // Tebakan terlalu tinggi
+            else if (tebakan > angkaRahasia) {
+
+                hasil.innerHTML =
+                    "📈 lewih teing ey";
+
+                hasil.className = "warning";
+            }
+
+
+            // Tebakan benar
+            else {
+
+                hasil.innerHTML =
+                    `🎉 <strong>BENAR!</strong><br>
+                    Angkana nyaeta <strong>${angkaRahasia}</strong>.<br>
+                    maneh berhasil dalam <strong>${ronde}</strong> ronde!`;
+
+                hasil.className = "success";
+
+                selesaiGame();
+
+                return;
+            }
+
+
+            // Kehabisan ronde
+            if (ronde >= maxRonde) {
+
+                hasil.innerHTML =
+                    `💀 <strong>Eleh siah goceng ka urg😹</strong><br>
+                    Ges beak 10 ronde.<br>
+                    Angkana nyaeta <strong>${angkaRahasia}</strong> kitu ge tenyaho😹.`;
+
+                hasil.className = "danger";
+
+                selesaiGame();
+            }
+
+            input.value = "";
+            input.focus();
+        }
+
+
+        // Menghentikan permainan
+        function selesaiGame() {
+
+            document.getElementById("tebakan").disabled = true;
+
+            document.querySelector(".game > button").disabled = true;
+
+            document.getElementById("restart").style.display = "block";
+        }
+
+
+        // Enter untuk menebak
+        document.getElementById("tebakan").addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+                cekTebakan();
+            }
+
+        });
+
+
+        // Jalankan game pertama kali
+        mulaiGame();
+
+    </script>
+
+</body>
+</html>
